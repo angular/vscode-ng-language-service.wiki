@@ -37,6 +37,25 @@ In order for `tsserver` to support non-TS files, there ought to be client side c
 For the reasons above, the Angular LS remains an implementation of Language Service Protocol (LSP).
 This does not mean that `tsserver` plugin is abandoned completely. Angular LS aims to be fully compatible with `tsserver`, sans support for external template. This does not preclude the plugin from supporting external templates in the future. If such capability is baked into `tsserver` one day, Angular LS is in a good position to adopt the change quickly. Internally, the new Angular LS loads `@angular/language-service` as a `tsserver` plugin.
 
+## tsserver
+`tsserver` is a standalone "binary" that contains TypeScript's language server. It works very much like any language server, but it does not adhere to the Language Service Protocol (LSP).
+Angular augments the behavior of `tsserver` through its plugin architecture.
+
+There are two kinds of tsserver plugins:
+
+1. Global plugin  
+The plugin gets installed when the server starts up, and it is specified through the command line flag `--globalPlugins`. This means that the plugin is active for *every* project that the server handles.
+
+2. Local plugin  
+The plugin gets installed for a specific project only, and it is specified through the `tsconfig.json` for the 
+particular project.
+
+Angular supports both global and local plugin mode. In the server implementation here, Angular is only concerned about answering Angular-specific queries, so it installs the plugin as a global plugin, then configure the plugin to only return Angular results through `angularOnly` flag.
+
+The other use case is when users install the plugin through the `tsconfig.json` of their project and wants Angular language features in addition to TypeScript's. There is no support for external template in this mode (yet). In this case, Angular should **not** disable TypeScript's queries, and must answer both Angular and TypeScript queries.
+
+It is important to note that `tsserver` plugin does not *complement* the default TypeScript behavior, but rather completely takes over the results that would be returned. It is the responsibility of the plugin to return the intended results.
+
 ## Glossary
 It is very important to establish the right nomenclatures for discussion purposes.
 
