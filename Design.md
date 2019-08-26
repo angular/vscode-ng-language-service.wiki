@@ -56,6 +56,11 @@ The other use case is when users install the plugin through the `tsconfig.json` 
 
 It is important to note that `tsserver` plugin does not *complement* the default TypeScript behavior, but rather completely takes over the results that would be returned. It is the responsibility of the plugin to return the intended results.
 
+## Breaking Changes
+There are a few breaking changes in the new design of the language service.
+
+1. Before this, the extension comes bundled with its own `@angular/language-service`, but it is used only as a fallback if the same package is not found in the user's project. This increases the size and dependencies of the extension. In the new design, the extension would become a no-op program if it can't find `@angular/language-service` in the project. This is to ensure version compatibility with the actual compiler used to compile the project.
+
 ## Glossary
 It is very important to establish the right nomenclatures for discussion purposes.
 
