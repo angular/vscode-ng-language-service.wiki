@@ -125,6 +125,11 @@ It is efficient and correct, albeit a little bit hacky.
 
 Given the consideration for correctness, efficiency, and simplicity, I think this approach is the best.
 
+## Decision
+
+We will implement (3) since it is a straight-forward solution that gives us full control over the management of external templates.
+This is implemented in https://github.com/angular/vscode-ng-language-service/pull/988.
+
 # Follow-up questions
 
 1. How come as soon as a TS file is open, external templates automatically get matched to the right project? (in the case of Ivy LS)
