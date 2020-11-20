@@ -3,7 +3,7 @@
 Consider the following scenario:
 
 > A user opens the IDE with the Angular project as the sole workspace.  
-Initially there is no open files, then the user opens an external template.
+Initially there are no open files, then the user opens an external template.
 
 What happens next?
 
@@ -41,7 +41,7 @@ Create -> Load (updateGraph) -> Ready -> onChanges -> updateGraph -> Ready
 The creation phase is just for setting up some data structures for bookkeeping. The only relevant detail here is that
 the language service is not yet ready in this phase.
 
-The loading phase is when tsserver loads every root files and crawls their transitive dependencies via `project.updateGraph()`.
+The loading phase is when tsserver loads every root file and crawls their transitive dependencies via `project.updateGraph()`.
 `updateGraph()` is also the method that does incremental compilation and creates a new `ts.Program` every time the source code changes.
 It is after the program becomes available that `ts.LanguageService` becomes ready.
 
@@ -76,7 +76,7 @@ Pros: Guarantee correct behavior, because template information comes from Ivy co
 Cons: The downsides are, besides inefficiency, the complexity of implementing a method to retrieve all external templates.
 We will either have to expose such a method on the compiler, or do some bookkeeping in the compiler adapter.
 Open question: how to make sure this works well with incremental compilation? We know what files are added, but don't know which files are removed.
-There is also the risk of accidentally adding external template as root files, as mentioned above.
+There is also the risk of accidentally adding external templates as root files, as mentioned above.
 
 My personal take is that we should avoid implementing `getExternalFiles()` unless absolutely necessary.
 
