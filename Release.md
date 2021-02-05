@@ -27,6 +27,7 @@ This repository contains two releasable items:
      ```
    - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
    - Execute a few operations such as go to defintion, hover, check semantics, and auto-complete.
+   - Remember to try both View Engine and Ivy mode
 1. `git commit -am "release: vX.Y.Z"`
 1. `git tag vX.Y.Z`
 1. `git push upstream && git push upstream --tags`
