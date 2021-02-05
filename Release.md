@@ -16,6 +16,7 @@ This repository contains two releasable items:
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
   Append notable commits in this repository, particularly fixes and features.
 1. `yarn install` to make sure dependencies are up to date.
+  - Note that if you have an environment variable `GITHUB_TOKEN`, it will conflict with the installation of vscode. If you see the error `Error installing vscode.d.ts: TypeError: Cannot set property 'Authorization' of null` you must `unset GITHUB_TOKEN`.
 1. Build the NPM package and vscode extension
    ```shell
    ./scripts/build.sh
