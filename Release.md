@@ -34,7 +34,7 @@ This repository contains two releasable items:
    - Execute a few operations such as go to defintion, hover, check semantics, and auto-complete.
    - Remember to try both View Engine and Ivy mode
 1. Commit the changes, tag the release, and push to upstream:
-   ````shell
+   ```shell
    git commit -am "release: v${releaseVersion}"
    git tag v${releaseVersion}
    git push upstream && git push upstream --tags
