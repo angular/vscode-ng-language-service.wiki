@@ -11,6 +11,10 @@ This repository contains two releasable items:
    If publishing a patch version, checkout the patch branch, otherwise checkout the `master` branch.
 1. Update `version` in [`package.json`].
 1. Update `version` [`server/package.json`]
+1. Optional: set a `releaseVersion` variable so you can more easily copy-paste commands: 
+   ```shell
+   releaseVersion=X.Y.Z
+   ```
 1. Update [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) to the latest version. Its version in [`package.json`] and [`server/package.json`] must be the same.
 1. Look at the [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md) in `@angular/angular` for commits related to language service, 
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
@@ -24,14 +28,17 @@ This repository contains two releasable items:
 1. Do a quick check to make sure everything works as expected.
    - Install the `.vsix` through either vscode or run
      ```sh
-     code --install-extension dist/npm/ng-template-X.Y.Z.vsix
+     code --install-extension dist/npm/ng-template-${releaseVersion}.vsix
      ```
    - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
    - Execute a few operations such as go to defintion, hover, check semantics, and auto-complete.
    - Remember to try both View Engine and Ivy mode
-1. `git commit -am "release: vX.Y.Z"`
-1. `git tag vX.Y.Z`
-1. `git push upstream && git push upstream --tags`
+1. Commit the changes, tag the release, and push to upstream:
+   ````shell
+   git commit -am "release: v${releaseVersion}"
+   git tag v${releaseVersion}
+   git push upstream && git push upstream --tags
+   ```
 1. Make sure you're logged into Angular NPM account. If not, run the following command:
    ```shell
    npm login --registry https://wombat-dressing-room.appspot.com
@@ -42,7 +49,7 @@ This repository contains two releasable items:
    ```
 1. Release vscode extension from the root of the repository. See [instructions](#login-to-azure-devops) if you have not signed in before.
    ```shell
-   yarn vsce publish --packagePath dist/npm/ng-template-X.Y.Z.vsix
+   yarn vsce publish --packagePath dist/npm/ng-template-${releaseVersion}.vsix
    ```
 1. Update release notes in the [Releases](https://github.com/angular/vscode-ng-language-service/releases) section.
 1. Upload the `.vsix` file.
