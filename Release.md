@@ -1,43 +1,60 @@
 This repository contains two releasable items:
 
-1. [@angular/language-server](https://www.npmjs.com/package/@angular/language-server) NPM package
-2. Angular vscode [extension](https://marketplace.visualstudio.com/items?itemName=Angular.ng-template)
-
-Both track the same version in [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) package.  
-The former is published to NPM, whereas the latter is published to Visual Studio Marketplace.
+1. [@angular/language-server](https://www.npmjs.com/package/@angular/language-server) NPM package  
+   This is the LSP server integrated into other clients like vim, emacs, Eclipse, etc.
+1. `Angular.ng-template` vscode [extension](https://marketplace.visualstudio.com/items?itemName=Angular.ng-template)  
+   This is published to the Visual Studio Marketplace.
 
 # Release Steps
 
-1. Determine the version of `@angular/language-service`.  
-   For example, assume it is `x.y.z`.  
-   Calculate the experimental version based off that using the following formula:
-   ```
-   major = 0;
-   minor = x * 100 + y;
-   patch = z;
-   ```
-1. Update `version` in [package.json](https://github.com/angular/vscode-ng-language-service/blob/master/package.json)
-1. Update `version` [server/package.json](https://github.com/angular/vscode-ng-language-service/blob/master/server/package.json)
-1. Look at the master [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md), 
-   and update the repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
+1. Determine the next version (`X.Y.Z`) and the appropriate git branch.  
+   If publishing a patch version, checkout the patch branch, otherwise checkout the `master` branch.
+1. Update `version` in [`package.json`].
+1. Update `version` [`server/package.json`]
+1. Make sure `@angular/language-service` is up to date. Its version in [`package.json`] and [`server/package.json`] must be the same.
+1. Look at the [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md) in `@angular/angular` for commits related to language service, 
+   and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
   Append notable commits in this repository, particularly fixes and features.
-1. `git commit -am "release: v0.900.0"`
-1. `git tag v0.900.0`
-1. `git push upstream && git push upstream --tags`
+1. `yarn install` to make sure dependencies are up to date.
 1. Build the NPM package and vscode extension
    ```shell
    ./scripts/build.sh
    ```
+1. Do a quick check to make sure everything works as expected.
+   - Install the `.vsix` through either vscode or run
+     ```sh
+     code --install-extension dist/npm/ng-template-X.Y.Z.vsix
+     ```
+   - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
+   - Execute a few operations such as go to defintion, hover, check semantics, and auto-complete.
+1. `git commit -am "release: vX.Y.Z"`
+1. `git tag vX.Y.Z`
+1. `git push upstream && git push upstream --tags`
 1. Make sure you're logged into Angular NPM account. If not, run the following command:
    ```shell
    npm login --registry https://wombat-dressing-room.appspot.com
    ```
 1. Release `@angular/language-server`
    ```shell
-   cd dist/server
-   npm publish --access public
+   npm publish dist/npm/server --access public
    ```
-1. Release vscode extension from the root of the repository
+1. Release vscode extension from the root of the repository. See [instructions](#login-to-azure-devops) if you have not signed in before.
    ```shell
-   yarn vsce publish --packagePath dist/ngls.vsix
+   yarn vsce publish --packagePath dist/npm/ng-template-X.Y.Z.vsix
    ```
+1. Update release notes in the [Releases](https://github.com/angular/vscode-ng-language-service/releases) section.
+1. Upload the `.vsix` file.
+
+
+# Login to Azure DevOps
+
+1. [optional] Read the overall instructions in vscode's [documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
+1. To obtain the security token, go to [go/valentine](http://goto.google.com/valentine).
+1. Search for `Angular vscode marketplace`
+1. Copy the Personal Access Token (PAT)
+1. Run `yarn vsce login Angular`
+1. Paste the PAT
+
+
+[`package.json`]: https://github.com/angular/vscode-ng-language-service/blob/master/package.json
+[`server/package.json`]: https://github.com/angular/vscode-ng-language-service/blob/master/server/package.json
