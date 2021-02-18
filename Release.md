@@ -13,14 +13,17 @@ This repository contains two releasable items:
    ```shell
    releaseVersion=X.Y.Z
    ```
-1. Update `version` in [`package.json`].
-1. Update `version` [`server/package.json`]
+1. Update `version` in [`package.json`] to `releaseVersion`.
+1. Update `version` [`server/package.json`] to `releaseVersion`.
 1. Manually update the version of [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) in [`package.json`] and [`server/package.json`] to the latest. The version in both files must be the same.
 1. Look at the [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md) in `@angular/angular` for commits related to language service, 
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
   Append notable commits in this repository, particularly fixes and features.
-1. `yarn install` to update `yarn.lock` and make sure `node_modules` are up to date.
-    - Note that if you have an environment variable `GITHUB_TOKEN`, it will conflict with the installation of vscode. If you see the error `Error installing vscode.d.ts: TypeError: Cannot set property 'Authorization' of null` you must `unset GITHUB_TOKEN`.
+1. Update `yarn.lock` and `node_modules` to use the version of `@angular/language-service` specified in previous step.
+   ```shell
+   yarn install
+   ```
+    - If you see the error `Error installing vscode.d.ts: TypeError: Cannot set property 'Authorization' of null` try running `unset GITHUB_TOKEN`, then installing again. The `GITHUB_TOKEN` will conflict with the installation of vscode.
 1. Build the NPM package and vscode extension
    ```shell
    ./scripts/build.sh
@@ -31,7 +34,7 @@ This repository contains two releasable items:
      code --install-extension dist/npm/ng-template-${releaseVersion}.vsix
      ```
    - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
-   - Execute a few operations such as go to defintion, hover, check semantics, and auto-complete.
+   - Execute a few operations such as go to definition, hover, check semantics, and auto-complete.
    - Remember to try both View Engine and Ivy mode
 1. Commit the changes, tag the release, and push to upstream:
    ```shell
@@ -47,7 +50,8 @@ This repository contains two releasable items:
    ```shell
    npm publish dist/npm/server --access public
    ```
-1. Release vscode extension from the root of the repository. See [instructions](#login-to-azure-devops) if you have not signed in before.
+1. Make sure you're logged into Azure DevOps account. If not, follow the instructions [below](#login-to-azure-devops).
+1. Release vscode extension from the root of the repository.
    ```shell
    yarn vsce publish --packagePath dist/npm/ng-template-${releaseVersion}.vsix
    ```
