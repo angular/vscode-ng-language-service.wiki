@@ -15,7 +15,7 @@ This repository contains two releasable items:
    ```
 1. Update `version` in [`package.json`].
 1. Update `version` [`server/package.json`]
-1. Update [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) to the latest version. Its version in [`package.json`] and [`server/package.json`] must be the same.
+1. Manually update the version of [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) in [`package.json`] and [`server/package.json`] to the latest. The version in both files must be the same.
 1. Look at the [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md) in `@angular/angular` for commits related to language service, 
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
   Append notable commits in this repository, particularly fixes and features.
