@@ -55,8 +55,13 @@ This repository contains two releasable items:
    ```shell
    yarn vsce publish --packagePath dist/npm/ng-template-${releaseVersion}.vsix
    ```
-1. Update release notes in the [Releases](https://github.com/angular/vscode-ng-language-service/releases) section.
-1. Upload the `.vsix` file.
+1. Update release notes in github.
+   - Go to the [Releases](https://github.com/angular/vscode-ng-language-service/releases) section
+   - Navigate to the release that was published in the previous step.
+   - Click `edit release`
+   - Copy the text added to the CHANGELOG
+   - Upload the `.vsix` file.
+   - Click `Update Release`
 
 
 # Login to Azure DevOps
