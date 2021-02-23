@@ -21,6 +21,7 @@ This repository contains two releasable items:
   Append notable commits in this repository, particularly fixes and features.
 1. Update `yarn.lock` and `node_modules` to use the version of `@angular/language-service` specified in previous step.
    ```shell
+   rm -rf node_modules server/node_modules
    yarn install
    ```
     - If you see the error `Error installing vscode.d.ts: TypeError: Cannot set property 'Authorization' of null` try running `unset GITHUB_TOKEN`, then installing again. The `GITHUB_TOKEN` will conflict with the installation of vscode.
