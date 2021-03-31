@@ -18,7 +18,10 @@ This repository contains two releasable items:
 1. Manually update the version of [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) in [`package.json`] and [`server/package.json`] to the latest. The version in both files must be the same.
 1. Look at the [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md) in `@angular/angular` for commits related to language service, 
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
-  Append notable commits in this repository, particularly fixes and features.
+1. Append notable commits in this repository, particularly fixes and features.
+   ```shell
+   git log --pretty=format:'%s (%h)' vX.Y.Z-1..v${releaseVersion}
+   ```
 1. Update `yarn.lock` and `node_modules` to use the version of `@angular/language-service` specified in previous step.
    ```shell
    rm -rf node_modules server/node_modules
