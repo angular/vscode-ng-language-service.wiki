@@ -20,7 +20,7 @@ This repository contains two releasable items:
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
 1. Append notable commits in this repository, particularly fixes and features, to the CHANGELOG
    ```shell
-   git log --pretty=format:'%s (%h)' vX.Y.Z-1..v${releaseVersion}
+   git log --pretty=format:'%s (%h)' vX.Y.Z-1..HEAD
    ```
 1. Update `yarn.lock` and `node_modules` to use the version of `@angular/language-service` specified in previous step.
    ```shell
