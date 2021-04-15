@@ -48,7 +48,7 @@ This repository contains two releasable items:
    ```
 1. Make sure you're logged into Angular NPM account. If not, run the following command:
    ```shell
-   npm login --registry https://wombat-dressing-room.appspot.com
+   npm login --registry https://wombat-dressing-room.appspot.com --no-browser
    ```
 1. Release `@angular/language-server`
    ```shell
