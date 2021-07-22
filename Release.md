@@ -27,7 +27,6 @@ This repository contains two releasable items:
    rm -rf node_modules server/node_modules
    yarn install
    ```
-    - If you see the error `Error installing vscode.d.ts: TypeError: Cannot set property 'Authorization' of null` try running `unset GITHUB_TOKEN`, then installing again. The `GITHUB_TOKEN` will conflict with the installation of vscode.
 1. Build the NPM package and vscode extension
    ```shell
    ./scripts/build.sh
