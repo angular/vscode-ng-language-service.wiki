@@ -29,7 +29,11 @@ This repository contains two releasable items:
    ```
 1. Build the NPM package and vscode extension
    ```shell
-   ./scripts/build.sh
+   ./scripts/build.sh package.json
+   ```
+1. Run the e2e tests (these are currently not run on CI so they should be treated as regression tests before releasing)
+   ```shell
+   yarn test:e2e
    ```
 1. Do a quick check to make sure everything works as expected.
    - Install the `.vsix` through either vscode or run
