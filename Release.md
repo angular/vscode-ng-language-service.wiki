@@ -38,12 +38,18 @@ This repository contains two releasable items:
      ```
    - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
    - Execute a few operations such as go to definition, hover, check semantics, and auto-complete.
-   - Remember to try both View Engine and Ivy mode
-1. Commit the changes, tag the release, and push to upstream:
+1. Check out a release branch, commit the changes:
    ```shell
+   git checkout -b ${releaseVersion}-release
    git commit -am "release: v${releaseVersion}"
+   git push <your remote>
+   ```
+   Create a PR, get approval, *wait for CI to be green*, then merge the PR into upstream.
+1. Check out the release branch again, tag the release, and push to upstream
+   ```shell
+   git checkout -
    git tag v${releaseVersion}
-   git push upstream && git push upstream --tags
+   git push upstream --tags
    ```
 1. Make sure you're logged into Angular NPM account. If not, run the following command:
    ```shell
