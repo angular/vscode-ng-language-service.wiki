@@ -8,7 +8,7 @@ This repository contains two releasable items:
 # Release Steps
 
 1. Determine the next version (`X.Y.Z`) and the appropriate git branch.  
-   If publishing a patch version, checkout the patch branch, otherwise checkout the `master` branch.
+   If publishing a patch version, checkout the patch branch, otherwise checkout the `main` branch.
 1. Set a `releaseVersion` variable so you can more easily copy-paste commands: 
    ```shell
    releaseVersion=X.Y.Z
