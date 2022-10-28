@@ -35,7 +35,7 @@ This repository contains two releasable items:
 1. Do a quick check to make sure everything works as expected.
    - Install the `.vsix` through either vscode or run
      ```sh
-     code --install-extension dist/npm/ng-template-${releaseVersion}.vsix
+     code --install-extension bazel-bin/npm/ng-template-${releaseVersion}.vsix
      ```
    - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
    - Execute a few operations such as go to definition, hover, check semantics, and auto-complete.
@@ -58,12 +58,12 @@ This repository contains two releasable items:
    ```
 1. Release `@angular/language-server`
    ```shell
-   npm publish dist/npm/server --access public
+   npm publish bazel-bin/npm/server --access public
    ```
 1. Make sure you're logged into Azure DevOps account. If not, follow the instructions [below](#login-to-azure-devops).
 1. Release vscode extension from the root of the repository.
    ```shell
-   yarn vsce publish --packagePath dist/npm/ng-template-${releaseVersion}.vsix
+   yarn vsce publish --packagePath bazel-bin/npm/ng-template-${releaseVersion}.vsix
    ```
 1. Update release notes in github.
    - Go to the [Releases](https://github.com/angular/vscode-ng-language-service/releases) section
