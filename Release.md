@@ -61,7 +61,7 @@ This repository contains two releasable items:
 1. Make sure you're logged into Azure DevOps account. If not, follow the instructions [below](#login-to-azure-devops).
 1. Release vscode extension from the root of the repository.
    ```shell
-   yarn vsce publish --packagePath bazel-bin/npm/ng-template-${releaseVersion}.vsix
+   yarn vsce publish --packagePath bazel-bin/npm/ng-template.vsix
    ```
 1. Update release notes in github.
    - Go to the [Releases](https://github.com/angular/vscode-ng-language-service/releases) section
