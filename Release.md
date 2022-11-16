@@ -42,6 +42,7 @@ This repository contains two releasable items:
 1. Check out the release branch again, tag the release, and push to upstream
    ```shell
    git checkout -
+   git pull upstream
    git tag v${releaseVersion}
    git push upstream --tags
    ```
