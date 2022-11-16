@@ -28,7 +28,7 @@ This repository contains two releasable items:
 1. Do a quick check to make sure everything works as expected.
    - Install the `.vsix` through either vscode or run
      ```sh
-     code --install-extension bazel-bin/npm/ng-template-${releaseVersion}.vsix
+     code --install-extension bazel-bin/npm/ng-template.vsix
      ```
    - Open the [test project](https://github.com/angular/vscode-ng-language-service/tree/master/integration/project) in vscode
    - Execute a few operations such as go to definition, hover, check semantics, and auto-complete.
