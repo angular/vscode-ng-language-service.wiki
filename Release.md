@@ -21,11 +21,6 @@ This repository contains two releasable items:
    ```shell
    git log --pretty=format:'%s (%h)' vX.Y.Z-1..HEAD
    ```
-1. Update `yarn.lock` and `node_modules` to use the version of `@angular/language-service` specified in previous step.
-   ```shell
-   rm -rf node_modules server/node_modules
-   yarn install
-   ```
 1. Build the NPM package and vscode extension
    ```shell
    ./scripts/build.sh package.json
