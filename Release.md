@@ -13,9 +13,9 @@ This repository contains two releasable items:
    ```shell
    releaseVersion=X.Y.Z
    ```
-1. Update `version` in [`package.json`] to `releaseVersion`. In order to do this, you may need to update the `aspect_rules_ts` version in `WORKSPACE` to the latest one from [here](https://github.com/aspect-build/rules_ts/releases).
+1. Update `version` in [`package.json`] to `releaseVersion`. 
 1. Manually update the version of [@angular/language-service](https://www.npmjs.com/package/@angular/language-service) in [`package.json`] and [`server/package.json`] to the latest. The version in both files must be the same.
-1. Update the version of the typescript dependency in package.json to match the upstream Angular repository.
+1. Update the version of the typescript dependency in package.json to match the upstream Angular repository. In order to do this, you may need to update the `aspect_rules_ts` version in `WORKSPACE` to the latest one from [here](https://github.com/aspect-build/rules_ts/releases).
 1. Look at the [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md) in `@angular/angular` for commits related to language service, 
    and copy them to this repo's [CHANGELOG](https://github.com/angular/vscode-ng-language-service/blob/master/CHANGELOG.md).  
 1. Append notable commits in this repository, particularly fixes and features, to the CHANGELOG
