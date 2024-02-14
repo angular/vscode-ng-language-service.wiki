@@ -19,7 +19,7 @@ Before you do your **first release**:
 1. Prepare local environment:
    ```shell
    git checkout main
-   git pull origin main
+   git pull upstream main
    yarn
    yarn bazel clean
    ```
